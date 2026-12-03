@@ -42,8 +42,8 @@ class User
             // Create the appropriate profile
             if ($data['role'] === 'student') {
                 $sql = "INSERT INTO students
-                        (reg_number, first_name, last_name, phone, user_id)
-                        VALUES (:reg_number, :first_name, :last_name, :phone, :user_id)";
+                        (reg_number, first_name, last_name, email, phone, user_id)
+                        VALUES (:reg_number, :first_name, :last_name, :email, :phone, :user_id)";
 
                 $stmt = $this->db->prepare($sql);
 
@@ -51,6 +51,7 @@ class User
                     'reg_number' => $data['reg_number'],
                     'first_name' => $data['first_name'],
                     'last_name' => $data['last_name'],
+                    'email' => $data['email'],
                     'phone' => $data['phone'],
                     'user_id' => $userId
                 ]);

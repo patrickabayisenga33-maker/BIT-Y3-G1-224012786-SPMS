@@ -2,7 +2,7 @@ CREATE DATABASE IF NOT EXISTS spms_database
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE spms_database;
 
--- Authentication and roles. Email is stored once here to avoid duplication.
+-- Authentication and roles.
 CREATE TABLE users (
     user_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
@@ -18,6 +18,7 @@ CREATE TABLE students (
     reg_number VARCHAR(50) NOT NULL UNIQUE,
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
     phone VARCHAR(30) NULL,
     user_id INT UNSIGNED NOT NULL UNIQUE,
     CONSTRAINT fk_students_user FOREIGN KEY (user_id)
@@ -46,7 +47,7 @@ CREATE TABLE projects (
     description TEXT NOT NULL,
     status ENUM('pending', 'active', 'completed') NOT NULL DEFAULT 'pending',
     student_id INT UNSIGNED NOT NULL,
-    supervisor_id INT UNSIGNED NOT NULL,
+    supervisor_id INT UNSIGNED NULL,
     category_id INT UNSIGNED NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -58,4 +59,14 @@ CREATE TABLE projects (
         REFERENCES categories(category_id) ON UPDATE CASCADE ON DELETE RESTRICT,
     INDEX idx_projects_status (status),
     INDEX idx_projects_title (title)
+) ENGINE=InnoDB;
+
+CREATE TABLE progress_reports (
+    report_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    project_id INT UNSIGNED NOT NULL,
+    report_description TEXT NOT NULL,
+    submission_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_progress_reports_project FOREIGN KEY (project_id)
+        REFERENCES projects(project_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    INDEX idx_progress_reports_project_date (project_id, submission_date)
 ) ENGINE=InnoDB;

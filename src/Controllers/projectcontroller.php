@@ -417,25 +417,6 @@ $_SESSION['success'] = 'Project status updated successfully.';
 
 header('Location: index.php?route=supervisor-dashboard');
 exit;
-
-$stmt->execute(['id' => $projectId]);
-
-$updatedProject = $stmt->fetch();
-
-echo "Project ID: " . $projectId . "<br>";
-echo "Submitted status: " . htmlspecialchars($status) . "<br>";
-echo "Update result: ";
-var_dump($result);
-
-echo "<br>Database status: ";
-var_dump($updatedProject['status'] ?? 'Project not found');
-
-exit;
-
-    $_SESSION['success'] = 'Project status updated successfully.';
-
-    header('Location: index.php?route=supervisor-dashboard');
-    exit;
 }
 // Submit student progress report
 public function submitProgressReport(): void

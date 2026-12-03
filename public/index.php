@@ -197,13 +197,30 @@ $routes = [
          WHERE user_id = :user_id"
     );
 
-    $stmt->execute([
-        'first_name' => $firstName,
-        'last_name' => $lastName,
-        'email' => $email,
-        'phone' => $phone !== '' ? $phone : null,
-        'user_id' => $_SESSION['user_id']
-    ]);
+    db()->beginTransaction();
+    try {
+        $stmt->execute([
+            'first_name' => $firstName,
+            'last_name' => $lastName,
+            'email' => $email,
+            'phone' => $phone !== '' ? $phone : null,
+            'user_id' => $_SESSION['user_id']
+        ]);
+
+        $userStmt = db()->prepare(
+            "UPDATE users SET email = :email WHERE user_id = :user_id"
+        );
+        $userStmt->execute([
+            'email' => $email,
+            'user_id' => $_SESSION['user_id']
+        ]);
+        db()->commit();
+    } catch (Throwable $exception) {
+        if (db()->inTransaction()) {
+            db()->rollBack();
+        }
+        throw $exception;
+    }
 
     header('Location: index.php?route=profile&updated=1');
     exit;
@@ -231,4 +248,11 @@ if (
     exit('Invalid or missing CSRF token.');
 }
 
-$routes[$route]();
+try {
+    $routes[$route]();
+} catch (Throwable $exception) {
+    error_log('SPMS request error: ' . $exception->getMessage());
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo 'The request could not be completed. Check the application server logs.';
+}

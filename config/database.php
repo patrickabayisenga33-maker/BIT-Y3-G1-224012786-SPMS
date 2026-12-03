@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** PDO connection. Local XAMPP defaults can be overridden with environment variables. */
+/** PDO connection. Explicit environment credentials take precedence. */
 function db(): PDO
 {
     static $pdo = null;
@@ -14,7 +14,15 @@ function db(): PDO
     $user = getenv('SPMS_DB_USER');
     $pass = getenv('SPMS_DB_PASS');
 
-    if (!is_string($user) || $user === '' || !is_string($pass) || $pass === '') {
+    $localXamppRequest = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)
+        && $host === '127.0.0.1';
+
+    if ((!is_string($user) || $user === '') && $localXamppRequest) {
+        $user = 'root';
+        $pass = is_string($pass) ? $pass : '';
+    }
+
+    if (!is_string($user) || $user === '' || !is_string($pass)) {
         throw new RuntimeException(
             'Database credentials are not configured. Set SPMS_DB_USER and SPMS_DB_PASS.'
         );

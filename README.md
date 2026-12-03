@@ -57,7 +57,6 @@ Main database tables include:
 - supervisors
 - categories
 - projects
-- approvals
 - progress_reports
 
 ## 6. Installation and Setup
@@ -70,9 +69,11 @@ Main database tables include:
 6. Configure the database connection through the `SPMS_DB_USER` and
    `SPMS_DB_PASS` environment variables. Set `SPMS_DB_HOST` and
    `SPMS_DB_NAME` too if the local defaults (`127.0.0.1` and
-   `spms_database`) do not apply. Use a dedicated MySQL account with only
-   the privileges SPMS needs; the application does not fall back to the
-   privileged `root` account or an empty password.
+   `spms_database`) do not apply. For local XAMPP requests only, the
+   application can use XAMPP's default `root` account with an empty password
+   when no username is configured. Do not expose this setup to a network or
+   use it in production; configure a dedicated MySQL account and password
+   for any non-local deployment.
 7. Open the browser.
 8. Visit:
 

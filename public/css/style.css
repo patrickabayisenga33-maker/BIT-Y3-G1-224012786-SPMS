@@ -163,8 +163,22 @@ h1 { max-width: 720px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
     border-radius: 5px;
 }
 
+.sidebar nav button.logout-link {
+    display: block;
+    width: 100%;
+    color: white;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: 13px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
 .sidebar nav a:hover,
-.sidebar nav a.active {
+.sidebar nav a.active,
+.sidebar nav button.logout-link:hover {
     background: #1769aa;
 }
 
